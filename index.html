@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mood Studio</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-blobs" aria-hidden="true">
+        <span class="blob blob-one"></span>
+        <span class="blob blob-two"></span>
+        <span class="blob blob-three"></span>
+    </div>
+
+    <main class="shell">
+        <header class="hero">
+            <p class="eyebrow">Mood Studio</p>
+            <h1>Check in with yourself and tune the day.</h1>
+            <p class="lede">Use the slider to share how you feel, then get a small soundtrack and a gentle nudge.</p>
+        </header>
+
+        <section class="panel">
+            <div class="control-row">
+                <div>
+                    <p class="label">How are you feeling right now?</p>
+                    <p class="hint">1 is low energy, 10 is radiant.</p>
+                </div>
+                <div class="value-chip"><span id="moodValue">7</span>/10</div>
+            </div>
+
+            <input type="range" id="moodSlider" min="1" max="10" value="7" aria-label="Mood from 1 to 10" />
+
+            <div class="quick-picks" aria-label="Quick mood picks">
+                <button class="pill" data-value="3">Soft start</button>
+                <button class="pill" data-value="5">Balanced</button>
+                <button class="pill" data-value="8">Upbeat</button>
+                <button class="pill" data-value="10">Sky high</button>
+            </div>
+
+            <button id="vibeButton" class="primary">Generate my vibe</button>
+            <p class="note">Not sure? Slide until it feels right, then tap generate.</p>
+        </section>
+
+        <section class="panel results" id="resultsCard">
+            <div class="result-header">
+                <span id="moodBadge" class="badge">Balanced</span>
+                <div>
+                    <h2 id="moodTitle">Steady and open</h2>
+                    <p id="moodQuote">You have room for curiosity and small adventures.</p>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <div>
+                    <p class="label">Suggested tracks</p>
+                    <ul id="songList" class="list"></ul>
+                </div>
+                <div>
+                    <p class="label">Try this</p>
+                    <ul id="actionList" class="list"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
